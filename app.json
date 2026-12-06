@@ -1,0 +1,94 @@
+{
+  "expo": {
+    "name": "Callink",
+    "slug": "callink-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "callink",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#17232c"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.callink.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Callink uses your camera for video calls and photo attachments.",
+        "NSMicrophoneUsageDescription": "Callink uses your microphone for voice messages and audio/video calls.",
+        "NSPhotoLibraryUsageDescription": "Callink accesses your photo library to share images in chats."
+      }
+    },
+    "android": {
+      "package": "com.callink.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#bfd535"
+      },
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "callink",
+              "host": "auth",
+              "pathPrefix": "/callback"
+            },
+            {
+              "scheme": "callink",
+              "host": "chat"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#bfd535"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Callink to access your photos to share images.",
+          "cameraPermission": "Allow Callink to access your camera to take photos and make video calls."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow Callink to access your microphone for voice messages and calls."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
